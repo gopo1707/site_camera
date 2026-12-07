@@ -28,7 +28,7 @@ jobs:
         run: |
           flutter create --project-name site_camera --org com.example.sitecamera --platforms=android .
           cp main.dart lib/main.dart
-          flutter pub add image_picker gal path_provider shared_preferences flutter_image_compress
+          flutter pub add image_picker gal path_provider shared_preferences flutter_image_compress archive share_plus
 
       - name: Configure Android app name, permissions, minSdk, and lint
         run: |
