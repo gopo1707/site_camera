@@ -20,7 +20,7 @@ class SiteCameraApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: '현장 보드판 카메라',
+      title: 'TG',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorSchemeSeed: const Color(0xFF1B5E20),
@@ -345,7 +345,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('현장 보드판 카메라'),
+        title: const Text('TG'),
         centerTitle: true,
         actions: [
           IconButton(
