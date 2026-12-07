@@ -356,7 +356,7 @@ class _HomeScreenState extends State<HomeScreen> {
         ],
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 100),
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 84),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -499,7 +499,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       const SizedBox(height: 12),
                       _buildBoardField(_projectController, '용역명'),
                       const SizedBox(height: 10),
-                      _buildBoardField(_locationController, '위치 (동/호수)'),
+                      _buildBoardField(_locationController, '위치'),
                       const SizedBox(height: 10),
                       _buildBoardField(_workController, '손상명'),
                       const SizedBox(height: 10),
@@ -540,18 +540,28 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
-      floatingActionButton: FloatingActionButton.extended(
+      floatingActionButton: ElevatedButton.icon(
         onPressed: _isProcessing ? null : _takePictureAndSave,
+        style: ElevatedButton.styleFrom(
+          backgroundColor: Theme.of(context).colorScheme.primaryContainer,
+          foregroundColor: Theme.of(context).colorScheme.onPrimaryContainer,
+          elevation: 4,
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+          minimumSize: const Size(0, 42),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
+        ),
         icon: _isProcessing
             ? const SizedBox(
-                width: 20,
-                height: 20,
-                child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                width: 16,
+                height: 16,
+                child: CircularProgressIndicator(strokeWidth: 2),
               )
-            : const Icon(Icons.camera_alt),
+            : const Icon(Icons.camera_alt, size: 18),
         label: Text(
           _isProcessing ? '저장 처리 중...' : '기본 카메라로 촬영하기',
-          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
         ),
       ),
     );
