@@ -30,13 +30,14 @@ jobs:
           cp main.dart lib/main.dart
           flutter pub add image_picker gal path_provider shared_preferences flutter_image_compress
 
-      - name: Configure Android permissions, minSdk, and lint
+      - name: Configure Android app name, permissions, minSdk, and lint
         run: |
           python3 - << 'EOF'
           import pathlib, re
 
           m_path = pathlib.Path("android/app/src/main/AndroidManifest.xml")
           m_text = m_path.read_text()
+          m_text = re.sub(r'android:label="[^"]*"', 'android:label="TG"', m_text)
           if "WRITE_EXTERNAL_STORAGE" not in m_text:
               m_text = m_text.replace(
                   "<application",
