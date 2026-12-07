@@ -48,9 +48,9 @@ class _HomeScreenState extends State<HomeScreen> {
 
   bool _useBoard = true;
   bool _boardAlignRight = false;
-  final TextEditingController _projectController = TextEditingController(text: 'OO신축공사');
+  final TextEditingController _projectController = TextEditingController(text: 'OO안전점검 용역');
   final TextEditingController _locationController = TextEditingController(text: '지상 1층');
-  final TextEditingController _workController = TextEditingController(text: '배관 점검');
+  final TextEditingController _workController = TextEditingController(text: '균열');
   final TextEditingController _dateController = TextEditingController();
   final TextEditingController _noteController = TextEditingController();
 
@@ -90,9 +90,9 @@ class _HomeScreenState extends State<HomeScreen> {
       _includeDate = prefs.getBool('includeDate') ?? false;
       _useBoard = prefs.getBool('useBoard') ?? true;
       _boardAlignRight = prefs.getBool('boardAlignRight') ?? false;
-      _projectController.text = prefs.getString('project') ?? 'OO신축공사';
+      _projectController.text = prefs.getString('project') ?? 'OO안전점검 용역';
       _locationController.text = prefs.getString('location') ?? '지상 1층';
-      _workController.text = prefs.getString('work') ?? '배관 점검';
+      _workController.text = prefs.getString('work') ?? '균열';
       _noteController.text = prefs.getString('note') ?? '';
     });
   }
@@ -222,9 +222,9 @@ class _HomeScreenState extends State<HomeScreen> {
     final double valueW = boardW - labelW;
 
     final rows = <_BoardRow>[
-      _BoardRow('공사명', _projectController.text.trim()),
+      _BoardRow('용역명', _projectController.text.trim()),
       _BoardRow('위  치', _locationController.text.trim()),
-      _BoardRow('공  종', _workController.text.trim()),
+      _BoardRow('손상명', _workController.text.trim()),
       _BoardRow('일  자', _dateController.text.trim()),
       if (_noteController.text.trim().isNotEmpty)
         _BoardRow('비  고', _noteController.text.trim()),
@@ -401,7 +401,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       controller: _prefixController,
                       decoration: const InputDecoration(
                         labelText: '파일명(접두사)',
-                        hintText: '예: A동_배관작업',
+                        hintText: '예: A동_외벽균열',
                         border: OutlineInputBorder(),
                         isDense: true,
                       ),
@@ -497,11 +497,11 @@ class _HomeScreenState extends State<HomeScreen> {
                         ],
                       ),
                       const SizedBox(height: 12),
-                      _buildBoardField(_projectController, '공사명'),
+                      _buildBoardField(_projectController, '용역명'),
                       const SizedBox(height: 10),
                       _buildBoardField(_locationController, '위치 (동/호수)'),
                       const SizedBox(height: 10),
-                      _buildBoardField(_workController, '공종 (작업내용)'),
+                      _buildBoardField(_workController, '손상명'),
                       const SizedBox(height: 10),
                       _buildBoardField(_dateController, '촬영 일자'),
                       const SizedBox(height: 10),
